@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request
 from uuid import UUID
 
 app = Flask(__name__)
@@ -6,6 +6,12 @@ app = Flask(__name__)
 @app.route('/')
 def index():
     return "<h1>Flask Python Full Course - Hello World!!!</h1>"
+
+@app.route('/search')
+def search():
+    name = request.args.get("name", "Visitante")
+    course = request.args.get("course", "Curso não informado")
+    return f"<h2>{name} está cursando: {course}.</h2>"
 
 @app.route('/about')
 def about():
@@ -49,6 +55,9 @@ def student_id(user_id):
 @app.route('/student/<name>/<course>')
 def student(name, course):
     return f"<h2>Aluno: {name} | Curso: {course} </h2>"
+
+
+# Query Parameters
 
 
 if __name__ == "__main__":
