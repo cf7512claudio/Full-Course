@@ -6,7 +6,13 @@
     <title>Hello Flask Templates!</title>
 </head>
 <body>
-    <h1>Hello Flask Tempates!</h1>
-    <p><i>Primeiro template Flask.</i></p>
+    <h3>Olá {{ first_name | upper }} {{ last_name }}!</h3>
+    <h4> {{ "cláuDio fernandes" | title }} </h4>
+    {#<p>Curso: <strong>{{ course }}</strong></p>#}
+    <p>Total de Cursos: <strong>{{ course | length }}</strong></p> 
+    <p>Cidade: <strong>{{ city }}</strong> </p>
+    <p>Preço Original: {{ price }} </p>
+    <p>Preço com desconto: <strong>R$ {{ price - 50 }} </strong> </p>
+    <p><i><strong> {{ 20 * 15 }} </strong></i></p>
 </body>
 </html>
