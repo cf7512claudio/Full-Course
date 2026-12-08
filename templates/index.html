@@ -1,18 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello Flask Templates!</title>
-</head>
-<body>
-    <h3>Olá {{ first_name | upper }} {{ last_name }}!</h3>
-    <h4> {{ "cláuDio fernandes" | title }} </h4>
-    {#<p>Curso: <strong>{{ course }}</strong></p>#}
-    <p>Total de Cursos: <strong>{{ course | length }}</strong></p> 
-    <p>Cidade: <strong>{{ city }}</strong> </p>
-    <p>Preço Original: {{ price }} </p>
-    <p>Preço com desconto: <strong>R$ {{ price - 50 }} </strong> </p>
-    <p><i><strong> {{ 20 * 15 }} </strong></i></p>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Bem-vindo ao Curso de Flask!</h2>
+<p>Esta é a página Home</p>
+{% endblock %}
