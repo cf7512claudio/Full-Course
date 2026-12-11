@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Bem-vindo ao Curso de Flask!</h2>
-<img src="{{ url_for('static', filename='images/img1.jpg')}}" alt="Foto">
+<h2 class="fw-semibold h2">Bem-vindo ao Curso de Flask!</h2>
+<img class="rounded" src="{{ url_for('static', filename='images/img1.jpg')}}" alt="Foto" height="300px">
 <p>Esta é a página Home</p>
-<button onclick="showMsg()">Click</button>
+<button class="btn btn-warning" onclick="showMsg()">Click</button>
 {% endblock %}

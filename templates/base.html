@@ -1,24 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename= 'css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename= 'css/bootstrap.min.css') }}">
+
+    <style>
+        :root {
+            --bs-body-font-family: 'Inter', sans-serif;
+            /* aplica a todo o site */
+        }
+    </style>
 
     <title>Curso de Flask</title>
 </head>
-<body>
-    <header><h1>CFCode</h1>
-    <hr>
-    {% include "components/nav.html" %}
+
+<body data-bs-theme="dark">
+    <header
+        class="container-fluid py-2 px-3 d-flex justify-content-between align-items-center border-2 border-bottom mb-4">
+        <h1 class="fw-bold text-warning p-1 rounded-pill"><span class="text-white">CF</span>Code</h1>
+
+        {% include "components/nav.html" %}
     </header>
-    <main>
+    <main class="container">
         {% block content %}
         {% endblock %}
     </main>
     {% include "components/footer.html" %}
 
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/popper.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+
 </body>
+
 </html>
