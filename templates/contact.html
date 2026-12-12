@@ -1,6 +1,39 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Contato</h2>
-<p>Esta é a página de Contato.</p>
+
+
+<div class="pt-4 mx-auto w-50">
+    <h2 class="fw-bold text-warning">Registrar</h2>
+    <p class="mb-4">Utilize o formulário abaixo para realizar o seu registro.</p>
+
+    <form action="/contact" method="POST" class="row g-3 bg-black bg-opacity-50 rounded-3 p-3 mb-5">
+        <div class="col-12">
+            <div class="mb-3">
+                <label for="name" class="form-label">Nome de Usuário</label>
+                <input type="text" class="form-control" id="username" name="username" placeholder="Nome de Usuário" required>
+            </div>
+        </div>
+
+        <div class="col-md-10">
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="mb-3">
+                <label for="age" class="form-label">Idade</label>
+                <input type="number" class="form-control" id="age" name="age" placeholder="18" required>
+            </div>
+        </div>
+
+        <div class="col-12 mb-3">
+            <button type="submit" class="btn btn-warning">Registrar</button>
+        </div>
+    </form>
+
+</div>
+
 {% endblock %}
