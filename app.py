@@ -37,13 +37,17 @@ def contact():
 
         age = int(age)
 
-        return "Usuário registrado com sucesso!"
+        return redirect(url_for("success"))
 
         # flash("Mensagem enviada com sucesso!", "success")
 
         # return redirect(url_for("contact"))
 
     return render_template("contact.html", username=username, email=email, age=age)
+
+@app.route('/success')
+def success():
+    return "Registrado com sucesso!"
 
 if __name__ == "__main__":
     app.run(host= '127.0.0.1', port= 5555, debug= True)
