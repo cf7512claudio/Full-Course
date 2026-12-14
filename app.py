@@ -1,9 +1,34 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, session
 from uuid import UUID
 
 app = Flask(__name__)
 
 app.secret_key = "change-this-in-prod"
+
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template("404.html"),404
+
+@app.errorhandler(500)
+def internal_server_error(error):
+    return render_template("500.html"),500
+
+@app.route('/login')
+def login():
+    session["username"] = "ClaudioFernandes"
+    return "Login efetuado com sucesso!"
+
+@app.route('/dashboard')
+def dashboard():
+    username = session.get("username")
+    if not username:
+        return "Faça Login para acessar o Dashboard!"
+    return f"Bem vindo, {username}"
+
+@app.route('/logout')
+def logout():
+    session.pop("username", None)
+    return "Logout efetuado!"
 
 @app.route('/')
 def home():

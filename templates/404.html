@@ -1,0 +1,14 @@
+{% extends "base_page_error.html" %}
+
+{% block content %}
+
+<div class="d-flex flex-column justify-content-center align-items-center">
+    <img class="rounded" src="{{ url_for('static', filename='images/notfound.png')}}" alt="404 Imagem" height="350px">
+    <h1 class="fw-bold">Ops! Página não encontrada!</h1>
+    <p class="fst-italic">A página que você está procurando não pode ser encontrada.</p>
+    <a href="{{ url_for('home') }}"> <button class="btn btn-warning my-3 text-dark fw-semibold">Voltar</button></a>
+</div>
+
+{% endblock %}
+
+

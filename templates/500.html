@@ -1,0 +1,12 @@
+{% extends "base_page_error.html" %}
+
+{% block content %}
+
+<div class="d-flex flex-column justify-content-center align-items-center">
+    <img class="rounded" src="{{ url_for('static', filename='images/server-error.png')}}" alt="404 Imagem" height="350px">
+    <h1 class="fw-bold">Erro interno do servidor!</h1>
+    <p class="fst-italic">Desculpe! Esta página não pode ser acessada no momento. Tente novamente mais tarde.</p>
+    <a href="{{ url_for('home') }}"> <button class="btn btn-warning my-3 text-dark fw-semibold">Voltar</button></a>
+</div>
+
+{% endblock %}
