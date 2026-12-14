@@ -3,6 +3,8 @@ from uuid import UUID
 
 app = Flask(__name__)
 
+app.secret_key = "change-this-in-prod"
+
 @app.route('/')
 def home():
     return render_template("index.html")
@@ -27,19 +29,21 @@ def contact():
         age = request.form.get("age", "").strip()
 
         if not username:
-            return "O campo NOME DE USUÁRIO é obrigatório!"
+            flash("O campo NOME é obrigatório!", "danger")
+            return redirect(url_for("contact"))
         if not email:
-            return "O campo EMAIL é obrigatório!"
+            flash("O campo EMAIL é obrigatório!", "danger")
+            return redirect(url_for("contact"))
         if not age:
-            return "O campo IDADE é obrigatório!"
+            flash("O campo IDADE é obrigatório!", "danger")
+            return redirect(url_for("contact"))
         if not age.isdigit():
-            return "O campo IDADE deve ser um NÚMERO."
+            flash("O campo IDADE deve ser um NÚMERO.", "danger")
+            return redirect(url_for("contact"))
 
         age = int(age)
 
-        return redirect(url_for("success"))
-
-        # flash("Mensagem enviada com sucesso!", "success")
+        flash("Mensagem enviada com sucesso!", "success")
 
         # return redirect(url_for("contact"))
 
