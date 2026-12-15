@@ -3,10 +3,16 @@ from uuid import UUID
 import os
 from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
+from blueprints.users.routes import users_bp
+from blueprints.products.routes import products_bp
 
 load_dotenv()
 
 app = Flask(__name__)
+
+app.register_blueprint(users_bp)
+app.register_blueprint(products_bp)
+
 
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 
