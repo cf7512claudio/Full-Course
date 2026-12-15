@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Envio de Arquivos</h2>
+<form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="formFile" class="form-label">Selecione o arquivo a ser enviado:</label>
+        <input class="form-control" type="file" id="formFile" name="formFile">
+    </div>
+    <button type="submit" class="btn btn-warning text-dark fw-semibold mb-4">Enviar arquivo</button>
+</form>
+
+{% endblock %}

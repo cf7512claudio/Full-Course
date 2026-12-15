@@ -1,9 +1,15 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from uuid import UUID
+import os
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 
 app.secret_key = "change-this-in-prod"
+
+UPLOAD_FOLDER = os.path.join(app.root_path, "static", "uploads")
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 @app.errorhandler(404)
 def page_not_found(error):
@@ -77,6 +83,30 @@ def contact():
 @app.route('/success')
 def success():
     return "Registrado com sucesso!"
+
+@app.route('/upload', methods= ["GET", "POST"])
+def upload():
+    if request.method == "POST":
+        file = request.files.get("formFile")
+        if not file:
+                flash("Selecione um arquivo para upload!", "danger")
+                return redirect(url_for("upload"))
+        if file.filename == "":
+                flash("Selecione um arquivo para upload!", "danger")
+                return redirect(url_for("upload"))
+
+        filename = secure_filename(file.filename)
+        
+        file.save(
+            os.path.join(UPLOAD_FOLDER, filename)
+        )
+        
+        flash("Arquivo enviado com sucesso!", "success")
+        return redirect(url_for("upload"))
+        
+    return render_template("upload.html")
+
+
 
 if __name__ == "__main__":
     app.run(host= '127.0.0.1', port= 5555, debug= True)
