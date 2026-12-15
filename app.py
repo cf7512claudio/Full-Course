@@ -1,11 +1,14 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from uuid import UUID
 import os
+from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
+
+load_dotenv()
 
 app = Flask(__name__)
 
-app.secret_key = "change-this-in-prod"
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 
 UPLOAD_FOLDER = os.path.join(app.root_path, "static", "uploads")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
